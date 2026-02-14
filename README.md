@@ -1,11 +1,24 @@
-<div align="center">
+# Sentinel Travel Advisory
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+An AI-powered professional travel risk analyst app.
 
-  <h1>Built with AI Studio</h2>
+## Setup Instructions
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+1.  **Get a Free API Key**:
+    *   Go to [Google AI Studio](https://aistudio.google.com/).
+    *   Create a new API key.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+2.  **Running Locally**:
+    *   Create a file named `.env` in the root of this project.
+    *   Add the following line to the file:
+        ```env
+        API_KEY=your_api_key_here
+        ```
+    *   Run your development server (e.g., `npm run dev` if using Vite).
 
-</div>
+3.  **Deployment (e.g., GitHub Pages, Vercel, Netlify)**:
+    *   Go to your project settings in your hosting provider dashboard.
+    *   Find the "Environment Variables" section.
+    *   Add a new variable named `API_KEY` with your Google Gemini API key as the value.
+
+**Note**: The application strictly requires `process.env.API_KEY` to function. Ensure this is exposed to the client-side code during the build process if you are using a bundler like Vite or Webpack. For Vite, you might need to prefix it as `VITE_API_KEY` and update `geminiService.ts` to use `import.meta.env.VITE_API_KEY` depending on your build setup, but standard Node-based environments use `process.env.API_KEY`.
